@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-primary: "Oswald";
+  --font-secondary: "Raleway";
+  --font-tertiary: "Rozha One";
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: initial;
+
+  --color-dark: #111111;
+  --color-grey: #555555;
+
+  --background-image-hero: url("/src/img/hero/bg.jpg");
+  --background-image-about: url("/src/img/about/image.png");
+  --background-image-interview: url("/src/img/interview/bg.png");
+}
+
+@utility container {
+  padding-inline: 20px;
+  @variant lg {
+    padding-inline: 0;
+  }
+}
+
+@utility content-outlineText {
+  --tw-content: url("/src/img/hero/outline-text.svg");
+  content: var(--tw-content);
+}
+
+/* apply some general styles */
+@layer base {
+  body {
+    @apply font-secondary text-lg text-dark bg-[#E5E5E5];
+  }
+  .section {
+    @apply py-[40px] lg:py-[160px];
+  }
+  .link {
+    @apply uppercase font-primary tracking-[0.08em];
+  }
+  .h1 {
+    @apply text-[60px] lg:text-[118px] tracking-[-2px] leading-none font-tertiary mb-4;
+  }
+  .h2 {
+    @apply text-[40px] xl:text-[85px] text-dark uppercase font-primary max-w-[236px] leading-none mb-[38px];
+  }
+  /* buttons */
+  .btn {
+    @apply font-primary text-lg tracking-[0.08em] uppercase px-[40px] transition-all duration-300 flex items-center gap-x-[10px];
+  }
+  .btn-sm {
+    @apply h-[55px];
+  }
+  .btn-lg {
+    @apply h-[67px];
+  }
+  .btn-outline {
+    @apply border border-white/70 bg-none hover:bg-white hover:text-dark;
+  }
+  .btn-dark {
+    @apply bg-dark hover:bg-dark/90 transition-all text-white;
+  }
+  .btn-link {
+    @apply px-0 h-auto text-dark hover:text-dark/90 transition-all;
+  }
+}
+
+/* scale laptop-sized screens so 100% zoom looks like 80% */
+@media (min-width: 1024px) and (max-width: 1535px) {
+  html {
+    zoom: 0.8;
+  }
+}
